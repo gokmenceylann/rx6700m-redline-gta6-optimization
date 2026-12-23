@@ -1,0 +1,9 @@
+[picture]
+upscaler = fsr
+fsr_version = 4
+frame_generation = 6x
+frame_generator = xess
+motion_blur = off
+frame_rate = 120
+upscaler_sharpener = cas
+upscaler_mode = quality
