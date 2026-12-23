@@ -1,0 +1,37 @@
+; Redline v0.1.5 - 8.0 GB VRAM Cap + Full Unthrottled Texture Streaming + HLX FSR 4.1.2 Full + XeSS 4x
+; Active Profile: RX6700M - 1080p HD 8GB HLX4
+[picture]
+display_mode = borderless
+frame_rate = 120
+upscaler = fsr
+fsr_version = 4
+upscaler_mode = quality
+upscaler_sharpener = rcas
+upscaler_sharpening = 0.3
+frame_generator = xess
+frame_generation = 6x
+texture_detail = full
+motion_blur = off
+draw_scale = 100%
+ray_reconstruction = off
+first_person = off
+
+[untested]
+; RDNA 2 visual accuracy fixes (GI >= medium stops black boxes, mirror high fixes water/reflection color)
+global_illumination_quality = medium
+mirror_quality = high
+; Higher visual fidelity utilizing full 8.0 GB VRAM budget cleanly
+reflection_quality = medium
+lighting_quality = medium
+directional_shadow_quality = medium
+shadow_soft_shadows = medium
+water_quality = medium
+pom_quality = medium
+decal_quality = high
+deepsurface_quality = high
+subsurface_scatter_quality = medium
+alpha_transmission = medium
+lod_scale = 1
+grass_lod = 0.75
+tree_tessellation_enabled = off
+vrs_enabled = on
