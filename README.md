@@ -27,7 +27,8 @@
 | **VRAM Kullanımı & Baskı** | `8,295 / 8,192 MB` (`L=4`, `1,431 MB` PCIe taşması, `no_room=2,822`) | **`7,011 – 8,181 / 8,704 MB`** (**`L=0`**, **`0 MB` taşma**, **`no_room=0`**) |
 | **`RayTracing` Havuzu** | `1,637 MB` (`rt_free_mb = 627 MB` israf) | **`260 – 657 MB`** (`rt_free_mb = 60–100 MB`) |
 | **Korunan Mip'ler (`kept_mb`)** | `0 MB` (dokular siliniyordu) | **`962 – 1,023 MB`** (doku netliği korunuyor) |
-| **Vice City Gerçek FPS (FG Kapalı / 2x)** | `9–14 FPS` | **`24 – 28.7 gerçek FPS`** |
+| **Vice City Dışı Gerçek FPS (FG Kapalı)** | `24–27 FPS` | **`27.6 – 30.7 gerçek FPS`** (`0 over 50 ms`) |
+| **Vice City Gerçek FPS (FG Kapalı / 2x)** | `9–14 FPS` | **`21.2 – 28.7 gerçek FPS`** (`0 over 100 ms`) |
 | **Vice City Gerçek FPS (`XeSS 4x`)** | `11–14 FPS` (`46–56 FG FPS`, ağırlaşma) | **`19 – 23 gerçek FPS`** (**`74 – 83 FG FPS`**, `0 over 100 ms`) |
 
 ---
@@ -67,8 +68,9 @@
   - **`LARP_COALESCE_SENDS = "1"`:** Yardımcı doku/mip komut listelerini ana `ExecuteCommandLists` paketine birleştirir.
   - **`LARP_THIN_THREADS = "8"` + `LARP_THIN_BOOST = "highest"` + `LARP_DESC_READ_YIELD = "1"`:** Ryzen 7 5800H'nin 8 fiziksel çekirdeğinde komut listesi çevirmen beklemelerini (`thin_wait_ms`) en aza indirir.
 - **Vice City GPU / Draw-Call Dengesi (`settings.ini`):**
-  - `draw_scale = 75%`, `lod_scale = 0.75`, `crowd_density = 65%`, `traffic_density = 65%`, `grass_lod = 0.5`, `vehicle_hd_count = 1`, `small_cull_threshold = 2`, `max_tex_upgrades_per_frame = 10`, `vrs_enabled = on`.
-  - Şehir içi ağır pixel shader'lar (`lighting`, `directional_shadow`, `shadow_soft_shadows`, `pom`, `subsurface_scatter`, `alpha_transmission`, `fur`, `hair`, `particle`, `water`, `water_lighting`, `deepsurface`) `low`, `decal_quality = medium`, `water_reflection = 512×256` (dokular, GI ve aynalar yüksek/orta korunarak).
+  - `draw_scale = 60%`, `lod_scale = 0.6`, `crowd_density = 50%`, `traffic_density = 50%`, `grass_lod = 0.5`, `vehicle_hd_count = 1`, `small_cull_threshold = 3`, `max_tex_upgrades_per_frame = 10`, `vrs_enabled = on`.
+  - Şehir içi ağır pixel shader'lar (`lighting`, `directional_shadow`, `shadow_soft_shadows`, `pom`, `subsurface_scatter`, `alpha_transmission`, `fur`, `hair`, `particle`, `timecycle`, `decal`, `water`, `water_lighting`, `deepsurface`) `low`, `water_reflection = 512×256` (dokular `full/high`, `GI = medium` ve `mirror = high` korunarak).
+  - *(İsteğe bağlı +4–6 gerçek FPS ipucu: Vice City'nin en yoğun bölgelerinde de sabit `27–30+` gerçek FPS için F10 menüsünden `upscaler_mode = balanced` + `upscaler_sharpener = redline` seçilebilir.)*
 
 ### 5. Test Edilip Bilinçli Olarak Kapatılan Ayarlar
 - `LARP_1080P_UI_PLANE = 0` → 1080p ekranda harita/HUD'ı 2× büyüttüğü için kaldırıldı.
