@@ -63,10 +63,9 @@
 - **`mirror_quality = high`** — Su ve yansıma renk doğruluğunu korur.
 
 ### 4. Vice City FPS & Akıcılık Optimizasyonu
-- **Motor / CPU / RT Hızlandırmaları (`launcher-config.json`):**
-  - **`LARP_RT_FAST_TRACE = "all"`:** Statik BLAS'ları `PREFER_FAST_TRACE` ile inşa ederek RDNA 2'nin 36 Ray Accelerator çekirdeğinde ışın taramasını hızlandırır (**+4–5 gerçek FPS**).
-  - **`LARP_COALESCE_SENDS = "1"`:** Yardımcı doku/mip komut listelerini ana `ExecuteCommandLists` paketine birleştirir.
-  - **`LARP_THIN_THREADS = "8"` + `LARP_THIN_BOOST = "highest"` + `LARP_DESC_READ_YIELD = "1"`:** Ryzen 7 5800H'nin 8 fiziksel çekirdeğinde komut listesi çevirmen beklemelerini (`thin_wait_ms`) en aza indirir.
+- **Motor / CPU / Kare Teslimi Hızlandırmaları (`launcher-config.json`):**
+  - **`LARP_SUBMIT_AHEAD = "1"`:** Redline `v0.3.1` asenkron komut gönderimi ve `150 µs` adaptif spin-linger (`prep_ms` sıçramalarını `43 ms → 4–8 ms` bandına indirir).
+  - **`subrenderWorkers = 5` + otomatik `LARP_THIN_THREADS` + `LARP_THIN_BOOST = "highest"` + `LARP_DESC_READ_YIELD = "1"`:** Ryzen 7 5800H (8C/16T) üzerinde çekirdek aşırı dolmasını ve `39 ms` çevirmen beklemelerini önler.
 - **Vice City GPU / Draw-Call Dengesi (`settings.ini`):**
   - `draw_scale = 60%`, `lod_scale = 0.6`, `crowd_density = 50%`, `traffic_density = 50%`, `grass_lod = 0.5`, `vehicle_hd_count = 1`, `small_cull_threshold = 3`, `max_tex_upgrades_per_frame = 10`, `vrs_enabled = on`.
   - Şehir içi ağır pixel shader'lar (`lighting`, `directional_shadow`, `shadow_soft_shadows`, `pom`, `subsurface_scatter`, `alpha_transmission`, `fur`, `hair`, `particle`, `timecycle`, `decal`, `water`, `water_lighting`, `deepsurface`) `low`, `water_reflection = 512×256` (dokular `full/high`, `GI = medium` ve `mirror = high` korunarak).
@@ -75,7 +74,8 @@
 ### 5. Test Edilip Bilinçli Olarak Kapatılan Ayarlar
 - `LARP_1080P_UI_PLANE = 0` → 1080p ekranda harita/HUD'ı 2× büyüttüğü için kaldırıldı.
 - `LARP_THIN_PRIORITY = above` → Oyunun ana simülasyon/kontrol iş parçacığını boğup ağırlaşma yaptığı için kaldırıldı (varsayılan `demand` + `LARP_THIN_BOOST = highest` kullanılıyor).
-- `LARP_SUBMIT_AHEAD = 1` → Ekstra kare kuyruğu biriktirip düşük FPS'te düzensiz kare hissi yarattığı için kaldırıldı.
+- `LARP_RT_FAST_TRACE = all` → Statik BLAS inşasında sürüş içi `105–162 ms` takılmalara yol açtığı için kaldırıldı (varsayılan `TlasOnly` daha akıcı).
+- `LARP_THIN_THREADS = 8` + `subrenderWorkers = 8` → Ryzen 7 5800H'de çekirdek çakışması ve `39 ms` `thin_wait_ms` sıçraması yaptığı için `subrenderWorkers = 5` + otomatik `LARP_THIN_THREADS` ayarına geçildi.
 - `LARP_F16_ALU = 1` → 22 dakikalık shader derlemesi ve RDNA 2'de ilk açılış beyaz shader hatası nedeniyle kapalı (`0`) tutuluyor.
 
 ---
@@ -95,5 +95,5 @@
 
 ## Değişiklik Geçmişi
 
-- **`v1.1.0` (2026-12-25):** Redline `v0.3.1` uyumu, RX 6700M 10 GB (`8704 MB` / `8384 MB` hedef) VRAM optimizasyonu, `L=0` / `0 MB` taşma, `LARP_RT_COMPACT_PREBUILT=1`, `LARP_RT_FAST_TRACE=all`, `LARP_COALESCE_SENDS=1`, `LARP_THIN_THREADS=8` + `LARP_THIN_BOOST=highest` + `LARP_DESC_READ_YIELD=1`, Vice City GPU/draw-call dengesi ve `diagnosticMode=false`.
+- **`v1.1.0` (2026-12-25):** Redline `v0.3.1` uyumu, RX 6700M 10 GB (`8704 MB` / `8384 MB` hedef) VRAM optimizasyonu, `L=0` / `0 MB` taşma, `LARP_RT_COMPACT_PREBUILT=1`, `LARP_SUBMIT_AHEAD=1`, `subrenderWorkers=5`, `LARP_THIN_BOOST=highest` + `LARP_DESC_READ_YIELD=1`, Vice City GPU/draw-call dengesi ve `diagnosticMode=false`.
 - **`v1.0.0` (2026-12-23):** İlk RX 6700M Redline konfigürasyonu, `HLX FSR 4.1.2` + `XeSS 2x/3x/4x/6x` profilleri ve ilk açılış beyaz shader düzeltmeleri.
